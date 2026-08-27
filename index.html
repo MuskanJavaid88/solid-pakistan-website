@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solid Pakistan | Interviews & Podcasts</title>
+<meta name="description" content="Solid Pakistan — Interviews, podcasts, stories and voices from Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#087f3f;--green2:#0b9b50;--dark:#07351f;--mint:#effaf4;--white:#fff;--text:#173126;--muted:#6b7c73;--line:#dcebe2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.top{background:var(--dark);color:#dff8e9;font-size:13px;padding:8px 0}
+.top .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 18px #07351f0b}
+.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px}.logo img{height:58px;width:auto;max-width:260px;object-fit:contain;display:block}
+.logoMark{width:42px;height:42px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:800}
+.logo span{color:var(--green)}
+.links{display:flex;gap:24px;align-items:center;font-weight:600;font-size:14px}
+.links a:hover{color:var(--green)}
+.menu{display:none;border:0;background:var(--mint);font-size:25px;padding:7px 11px;border-radius:10px}
+.hero{background:linear-gradient(135deg,#f3fff7,#e7f8ee);padding:78px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-170px;top:-190px;background:#bce9ce}
+.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;position:relative;z-index:1}
+.badge{display:inline-block;background:#d7f3e2;color:var(--green);font-weight:800;padding:8px 14px;border-radius:999px;font-size:13px;margin-bottom:18px}
+h1{font-family:"Playfair Display",serif;font-size:clamp(44px,6vw,72px);line-height:1.02;color:var(--dark);margin-bottom:18px}
+h1 em{color:var(--green);font-style:normal}
+.hero p{font-size:18px;color:#50665a;max-width:650px;margin-bottom:28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:12px;font-weight:800;border:1px solid var(--green)}
+.primary{background:var(--green);color:#fff}
+.secondary{background:#fff;color:var(--green)}
+.heroCard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 22px 50px #087f3f12}
+.heroCard .big{font-size:56px;font-weight:800;color:var(--green)}
+.heroCard h3{font-size:22px;margin:8px 0}
+.heroCard p{font-size:14px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{background:var(--mint);padding:14px;border-radius:14px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--green)}
+section{padding:78px 0}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+.sectionHead h2{font-family:"Playfair Display",serif;font-size:40px;color:var(--dark)}
+.sectionHead p{color:var(--muted);max-width:620px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.filter,.search{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:700}
+.filter.active{background:var(--green);color:#fff;border-color:var(--green)}
+.search{min-width:230px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s;box-shadow:0 8px 22px #07351f08}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px #07351f14}
+.thumb{aspect-ratio:16/9;background:#dfeee5;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;left:10px;top:10px;background:var(--green);color:#fff;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800}
+.cardBody{padding:15px}
+.cardBody h3{font-size:15px;line-height:1.35;margin-bottom:12px}
+.cardBody .watch{color:var(--green);font-weight:800;font-size:13px}
+.about{background:var(--mint)}
+.aboutGrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.aboutBox{background:#fff;border-radius:22px;padding:32px;border:1px solid var(--line)}
+.aboutBox h3{font-size:27px;color:var(--dark);margin-bottom:10px}
+.social{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.social a{padding:18px;background:#fff;border:1px solid var(--line);border-radius:15px;text-align:center;font-weight:800;color:var(--green)}
+.contact{background:var(--dark);color:#fff}
+.contact h2{color:#fff}
+.contactGrid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact p{color:#cde6d8}
+.contactCards{display:grid;gap:12px}
+.contactCard{padding:18px;background:#0b472b;border:1px solid #1a6441;border-radius:14px}
+.contactCard b{display:block;margin-bottom:4px}
+footer{background:#042717;color:#b9d7c7;padding:22px 0;font-size:13px}
+.footerIn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.heroGrid,.aboutGrid,.contactGrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.social{grid-template-columns:repeat(2,1fr)}.links{display:none}.menu{display:block}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}h1{font-size:48px}section{padding:58px 0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="container"><span>Solid Pakistan • Independent Voices • Stories • Interviews</span><span>CEO: Fahad Ali</span></div></div>
+<nav><div class="container navin">
+<a class="logo" href="#home"><img src="solid-pakistan-logo.jpg" alt="Solid Pakistan Logo"></a>
+<div class="links">
+<a href="#home">Home</a><a href="#interviews">Interviews</a><a href="#podcasts">Podcasts</a><a href="#about">About</a><a href="#contact">Contact</a>
+</div>
+<button class="menu" onclick="document.querySelector('.links').style.display=document.querySelector('.links').style.display==='flex'?'none':'flex'">☰</button>
+</div></nav>
+
+<header class="hero" id="home"><div class="container heroGrid">
+<div>
+<div class="badge">SOLID PAKISTAN OFFICIAL</div>
+<h1>Pakistan Ki <em>Solid</em> Awaaz.</h1>
+<p><b>Pakistan Ki Solid Awaaz</b> — real conversations, meaningful interviews and podcasts, bringing Pakistan's voices, stories and ideas closer to you.</p>
+<div class="btns"><a class="btn primary" href="#interviews">Explore Interviews</a><a class="btn secondary" href="#podcasts">Watch Podcasts</a></div>
+</div>
+<div class="heroCard"><img src="solid-pakistan-logo.jpg" alt="Solid Pakistan" style="width:100%;max-width:330px;height:150px;object-fit:contain;border-radius:14px;margin-bottom:10px"><h3>Stories That Matter</h3><p>Discover interviews and podcasts from Solid Pakistan's official YouTube platform.</p>
+<div class="stats"><div class="stat"><b>151</b><span>Interviews</span></div><div class="stat"><b>16</b><span>Podcasts</span></div><div class="stat"><b>24/7</b><span>Digital Media</span></div></div></div>
+</div></header>
+
+<section id="interviews"><div class="container">
+<div class="sectionHead"><div><h2>Latest Interviews</h2><p>Explore the Solid Pakistan interview archive. Click any card to watch the original video on YouTube.</p></div><input class="search" id="interviewSearch" placeholder="Search interview #..." oninput="filterCards('interviewGrid',this.value)"></div>
+<div class="grid" id="interviewGrid"></div>
+</div></section>
+
+<section id="podcasts" class="about"><div class="container">
+<div class="sectionHead"><div><h2>Podcasts</h2><p>Listen and watch Solid Pakistan podcasts directly from the official YouTube videos.</p></div></div>
+<div class="grid" id="podcastGrid"></div>
+</div></section>
+
+<section id="about"><div class="container aboutGrid">
+<div><div class="badge">ABOUT SOLID PAKISTAN</div><h2 style="font-family:'Playfair Display',serif;font-size:44px;color:var(--dark);margin-bottom:14px">A platform for Pakistan's voices.</h2><p style="color:var(--muted);font-size:17px">Solid Pakistan is a digital media platform focused on interviews, podcasts, public conversations and stories that connect people with real voices and ideas.</p><div class="btns" style="margin-top:22px"><a class="btn primary" href="https://www.youtube.com/@SolidPakistanofficial/videos" target="_blank">Visit YouTube</a></div></div>
+<div class="aboutBox"><h3>Leadership</h3><p><b>CEO:</b> Fahad Ali</p><p style="margin-top:10px;color:var(--muted)">Solid Pakistan aims to present engaging conversations and meaningful content through its digital platforms.</p></div>
+</div></section>
+
+<section class="about"><div class="container">
+<div class="sectionHead"><div><h2>Follow Solid Pakistan</h2><p>Stay connected across our official social media platforms.</p></div></div>
+<div class="social">
+<a href="https://www.youtube.com/@SolidPakistanofficial/videos" target="_blank">YouTube</a>
+<a href="https://www.facebook.com/SolidPakistanOfficial/" target="_blank">Facebook</a>
+<a href="https://www.instagram.com/solidpakistan" target="_blank">Instagram</a>
+<a href="https://www.tiktok.com/@solid_pakistan" target="_blank">TikTok</a>
+<a href="#" onclick="return false" style="opacity:.55;cursor:not-allowed">X — Coming Soon</a>
+<a href="mailto:soildpakistanofficial@gmail.com">Email</a>
+</div></div></section>
+
+<section class="contact" id="contact"><div class="container contactGrid">
+<div><div class="badge" style="background:#d7f3e2">CONTACT</div><h2 style="font-family:'Playfair Display',serif;font-size:44px;margin-bottom:14px">Let's stay connected.</h2><p>For interviews, collaborations and media inquiries, contact Solid Pakistan through the details below.</p></div>
+<div class="contactCards">
+<div class="contactCard"><b>Email</b><a href="mailto:soildpakistanofficial@gmail.com">soildpakistanofficial@gmail.com</a></div>
+<div class="contactCard"><b>WhatsApp</b><a href="https://wa.me/923111399925" target="_blank">0311-1399-925</a> &nbsp; <a href="https://wa.me/923434035899" target="_blank">0343-4035-899</a></div>
+<div class="contactCard"><b>Address</b><span>Pakistan</span></div>
+</div></div></section>
+
+<footer><div class="container footerIn"><span>© 2026 Solid Pakistan. All rights reserved.</span><span>Solid Pakistan Official • CEO Fahad Ali</span></div></footer>
+
+<script>
+const interviews = [
+  "https://youtu.be/1fkg7_WuL1k",
+  "https://youtu.be/vh5eXzeAveg",
+  "https://youtu.be/DC2uoFUJF3M",
+  "https://youtu.be/LsvtX1-2Btw",
+  "https://youtu.be/kRpwnWh0JNo",
+  "https://youtu.be/rP2L-5UD48k",
+  "https://youtu.be/M7IoTjMdopA",
+  "https://youtu.be/YZ4bDfj-D7Q",
+  "https://youtu.be/3lTdJwi-SyU",
+  "https://youtu.be/mHuj03SJFRY",
+  "https://youtu.be/uYuD7_v6LbM",
+  "https://youtu.be/cTMm0Db1zKE",
+  "https://youtu.be/q_odz4AW6pY",
+  "https://youtu.be/az9r9pnRBqg",
+  "https://youtu.be/lvC8Wg0d1Jo",
+  "https://youtu.be/8afAuGQE4hw",
+  "https://youtu.be/Z544KJj12mg",
+  "https://youtu.be/_jZF0DtoQ8U",
+  "https://youtu.be/r5GG-ss9sl8",
+  "https://youtu.be/e-1rzIrBoXI",
+  "https://youtu.be/gE5j_vrXg2Y",
+  "https://youtu.be/vyfi_tHpEko",
+  "https://youtu.be/N3gQtKIDEqA",
+  "https://youtu.be/rxB1ITEys1Y",
+  "https://youtu.be/lfrQTk0HC5M",
+  "https://youtu.be/ndzGjcgfi7U",
+  "https://youtu.be/cPKKE-EUjbg",
+  "https://youtu.be/8GLCf_z1rQ0",
+  "https://youtu.be/QW1wh4MNVaI",
+  "https://youtu.be/j_txAREBBss",
+  "https://youtu.be/w0mX8Rqkrls",
+  "https://youtu.be/t7lj0iE6Fm4",
+  "https://youtu.be/00WAPyHk8qk",
+  "https://youtu.be/JjN09mI4UR4",
+  "https://youtu.be/dfjs7f8yDS0",
+  "https://youtu.be/9mLP16hEQKk",
+  "https://youtu.be/zbubkxY6QFg",
+  "https://youtu.be/VqOvycNAg5o",
+  "https://youtu.be/UKNKprCDQGo",
+  "https://youtu.be/h1brSCQYIWc",
+  "https://youtu.be/B4U9IkTTHxY",
+  "https://youtu.be/WByPMbm_oHM",
+  "https://youtu.be/F070nSAZnqc",
+  "https://youtu.be/lKiYZ2NueW8",
+  "https://youtu.be/4jQcTpM0Efo",
+  "https://youtu.be/UIjwaHyDKfQ",
+  "https://youtu.be/BotjlJ4lhMk",
+  "https://youtu.be/C_17IjFveeo",
+  "https://youtu.be/6at_bd4grng",
+  "https://youtu.be/XOqXJPrb8_Y",
+  "https://youtu.be/Dclm73dDSH4",
+  "https://youtu.be/7OYluhT4wNE",
+  "https://youtu.be/CZxvresf8f8",
+  "https://youtu.be/9qyjsirYxvM",
+  "https://youtu.be/QUl7cxU5JBY",
+  "https://youtu.be/fGIWXAOzdig",
+  "https://youtu.be/SWD_ZJla0zI",
+  "https://youtu.be/9kB0qp6FVw8",
+  "https://youtu.be/uA6Cw99PzQU",
+  "https://youtu.be/CFHGgEcYMiA",
+  "https://youtu.be/0VdDc8T3kfk",
+  "https://youtu.be/jqpj6mtQ7JY",
+  "https://youtu.be/Z3bxyWVIt_o",
+  "https://youtu.be/VZzQBZn2HI0",
+  "https://youtu.be/r-K6SCk8SpU",
+  "https://youtu.be/RYlEABoTOik",
+  "https://youtu.be/if5rxMpzTYY",
+  "https://youtu.be/g1XPfJ0NZLc",
+  "https://youtu.be/uvnXlmjVu1I",
+  "https://youtu.be/uAcc0Y5s10g",
+  "https://youtu.be/EJNzhzR0BEw",
+  "https://youtu.be/PvdScnTmdYQ",
+  "https://youtu.be/77Ch5rZsUws",
+  "https://youtu.be/M2HG14NBl2Q",
+  "https://youtu.be/y3MH613ZAOM",
+  "https://youtu.be/8kmwdPGCEgE",
+  "https://youtu.be/r_710iVkZOo",
+  "https://youtu.be/hXCSQ7sHf3A",
+  "https://youtu.be/6xl0-nOSFkU",
+  "https://youtu.be/Aw47D8UhmPI",
+  "https://youtu.be/LkTts2ILKe4",
+  "https://youtu.be/n6OEgdxAtXs",
+  "https://youtu.be/9nFzPfcMKnw",
+  "https://youtu.be/u0FCxKJtVVQ",
+  "https://youtu.be/5WTLyxqjyew",
+  "https://youtu.be/NpQgcrTxYuI",
+  "https://youtu.be/p2SsLgYMZnU",
+  "https://youtu.be/2NlXDFyVd7c",
+  "https://youtu.be/JuO7NvuB2vY",
+  "https://youtu.be/Wxp3o4OFtd8",
+  "https://youtu.be/drygGvm-0MI",
+  "https://youtu.be/a0TZiZVPWb0",
+  "https://youtu.be/hSOmd7ErmfY",
+  "https://youtu.be/9xsdgRnjeCs",
+  "https://youtu.be/zjU9gVo1oaM",
+  "https://youtu.be/0C135AMgSoQ",
+  "https://youtu.be/gFoY7cq7alw",
+  "https://youtu.be/EciAFJTQlcM",
+  "https://youtu.be/kFIbvlfmiZQ",
+  "https://youtu.be/A0v1ft2cCoQ",
+  "https://youtu.be/LJG3_NnUBsE",
+  "https://youtu.be/vc4N8ZwQ7iE",
+  "https://youtu.be/aIB-dCGSP2M",
+  "https://youtu.be/rWwYYlJTVhk",
+  "https://youtu.be/95gkXfdQD6Y",
+  "https://youtu.be/4KiqyBxM6hw",
+  "https://youtu.be/1friXpjD-q4",
+  "https://youtu.be/6n4zih1Yuko",
+  "https://youtu.be/03Z40slrZPk",
+  "https://youtu.be/uPWOjezSYLc",
+  "https://youtu.be/A0JV4UYp-1k",
+  "https://youtu.be/4xOrv2xXYhs",
+  "https://youtu.be/Mvrj9a9IhBE",
+  "https://youtu.be/AG6I7jD3jg8",
+  "https://youtu.be/BJ_9JjCzYoY",
+  "https://youtu.be/up2aRAjm-N4",
+  "https://youtu.be/EjrAZVSMJE8",
+  "https://youtu.be/RmaoyAT3Tnk",
+  "https://youtu.be/w7vX2U9SEVM",
+  "https://youtu.be/UvBSM8F7hz0",
+  "https://youtu.be/oImfGUY5zkM",
+  "https://youtu.be/6jwgFrevL4A",
+  "https://youtu.be/tgNqkoDf3AI",
+  "https://youtu.be/bT0XMWjBx58",
+  "https://youtu.be/M6-nJvYWhl4",
+  "https://youtu.be/Fy2CZUZ8QZk",
+  "https://youtu.be/kaoFDYboshA",
+  "https://youtu.be/c1ZrHZN1WTE",
+  "https://youtu.be/hkVDWXLWbU0",
+  "https://youtu.be/EDCsvVUgJv8",
+  "https://youtu.be/BHgP7QME6Is",
+  "https://youtu.be/iDB63XF8pAY",
+  "https://youtu.be/I9FtDn3a58Q",
+  "https://youtu.be/9HLbFjYGWSs",
+  "https://youtu.be/3p2K-D1Icxc",
+  "https://youtu.be/QHGwVRPwNKA",
+  "https://youtu.be/betYAGdetYU",
+  "https://youtu.be/tR6sjUgfRHA",
+  "https://youtu.be/Q6Y1zAkiKlk",
+  "https://youtu.be/4noy_1fjHwc",
+  "https://youtu.be/KuORt4x9Z-g",
+  "https://youtu.be/rmQYP7mudak",
+  "https://youtu.be/PjcCz1UQyD0",
+  "https://youtu.be/zxDMvxyh0zQ",
+  "https://youtu.be/6PdP9GV1HCQ",
+  "https://youtu.be/Ze8P6DDubmk",
+  "https://youtu.be/ILTyvXiWzkA",
+  "https://youtu.be/ZEMB6nIjHC8",
+  "https://youtu.be/YrhAtyTVA2Q",
+  "https://youtu.be/-fBXaMtwfUE",
+  "https://youtu.be/wL3XR6ILCrs"
+];
+const podcasts = [
+  "https://youtu.be/XyeQfoHoDlA",
+  "https://youtu.be/2cxq9s50S4s",
+  "https://youtu.be/dRnt2TfcfT4",
+  "https://youtu.be/v6AR2PfgTZY",
+  "https://youtu.be/rjr7tc69a_A",
+  "https://youtu.be/Acs57nAqOC8",
+  "https://youtu.be/6cofyAvL7MU",
+  "https://youtu.be/D8_kBFVxLCY",
+  "https://youtu.be/iEg9dlkUrAM",
+  "https://youtu.be/r1nNOTSi1Pk",
+  "https://youtu.be/BnJS3Sd1QGI",
+  "https://youtu.be/lM28XSGgLjc",
+  "https://youtu.be/mfjRUUxDQDQ",
+  "https://youtu.be/adzzwg1g6GY",
+  "https://youtu.be/vD4Xk2rCJGo",
+  "https://youtu.be/Ce2qpuivgFI"
+];
+function idFromUrl(url) { const m=url.match(/youtu\.be\/([^?]+)/); return m?m[1]:''; }
+function makeCard(url, index, type) {
+  const id=idFromUrl(url);
+  return `<article class="card"><a href="${url}" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="${type} ${index+1}" onerror="this.style.display='none'"><span class="num">${type} #${index+1}</span></div><div class="cardBody"><h3>Solid Pakistan — ${type} #${index+1}</h3><span class="watch">▶ Watch on YouTube →</span></div></a></article>`;
+}
+function render(list, target, type) { document.getElementById(target).innerHTML=list.map((u,i)=>makeCard(u,i,type)).join(''); }
+function filterCards(target, query) { const q=query.toLowerCase(); document.querySelectorAll('#'+target+' .card').forEach((c,i)=>c.style.display=(c.innerText.toLowerCase().includes(q)||String(i+1).includes(q))?'block':'none'); }
+render(interviews,'interviewGrid','Interview');
+render(podcasts,'podcastGrid','Podcast');
+</script>
+</body>
+</html>
