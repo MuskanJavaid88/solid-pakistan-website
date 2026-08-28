@@ -56,6 +56,7 @@ section{padding:78px 0}
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 30px #07351f14}
 .thumb{aspect-ratio:16/9;background:#dfeee5;position:relative;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.playOverlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(8,127,63,.95);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:3px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.2s}.card:hover .playOverlay{transform:translate(-50%,-50%) scale(1.08)}
 .num{position:absolute;left:10px;top:10px;background:var(--green);color:#fff;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800}
 .cardBody{padding:15px}
 .cardBody h3{font-size:15px;line-height:1.35;margin-bottom:12px}
@@ -101,17 +102,17 @@ footer{background:#042717;color:#b9d7c7;padding:22px 0;font-size:13px}
 </div></header>
 
 <section id="interviews"><div class="container">
-<div class="sectionHead"><div><h2>Latest Interviews</h2><p>Explore the Solid Pakistan interview archive. Click any card to watch the original video on YouTube.</p></div><input class="search" id="interviewSearch" placeholder="Search interview #..." oninput="filterCards('interviewGrid',this.value)"></div>
+<div class="sectionHead"><div><h2>Latest Interviews</h2><p>Explore the Solid Pakistan interview archive. Open any video directly on this website.</p></div><input class="search" id="interviewSearch" placeholder="Search interview #..." oninput="filterCards('interviewGrid',this.value)"></div>
 <div class="grid" id="interviewGrid"></div>
 </div></section>
 
 <section id="podcasts" class="about"><div class="container">
-<div class="sectionHead"><div><h2>Podcasts</h2><p>Listen and watch Solid Pakistan podcasts directly from the official YouTube videos.</p></div></div>
+<div class="sectionHead"><div><h2>Podcasts</h2><p>Watch Solid Pakistan podcasts directly on the website without opening a separate YouTube tab.</p></div></div>
 <div class="grid" id="podcastGrid"></div>
 </div></section>
 
 <section id="about"><div class="container aboutGrid">
-<div><div class="badge">ABOUT SOLID PAKISTAN</div><h2 style="font-family:'Playfair Display',serif;font-size:44px;color:var(--dark);margin-bottom:14px">A platform for Pakistan's voices.</h2><p style="color:var(--muted);font-size:17px">Solid Pakistan is a digital media platform focused on interviews, podcasts, public conversations and stories that connect people with real voices and ideas.</p><div class="btns" style="margin-top:22px"><a class="btn primary" href="https://www.youtube.com/@SolidPakistanofficial/videos" target="_blank">Visit YouTube</a></div></div>
+<div><div class="badge">ABOUT SOLID PAKISTAN</div><h2 style="font-family:'Playfair Display',serif;font-size:44px;color:var(--dark);margin-bottom:14px">A platform for Pakistan's voices.</h2><p style="color:var(--muted);font-size:17px">Solid Pakistan is a digital media platform focused on interviews, podcasts, public conversations and stories that connect people with real voices and ideas.</p><div class="btns" style="margin-top:22px"><a class="btn primary" href="#interviews">Explore Videos</a></div></div>
 <div class="aboutBox"><h3>Leadership</h3><p><b>CEO:</b> Fahad Ali</p><p style="margin-top:10px;color:var(--muted)">Solid Pakistan aims to present engaging conversations and meaningful content through its digital platforms.</p></div>
 </div></section>
 
@@ -311,7 +312,19 @@ const podcasts = [
 function idFromUrl(url) { const m=url.match(/youtu\.be\/([^?]+)/); return m?m[1]:''; }
 function makeCard(url, index, type) {
   const id=idFromUrl(url);
-  return `<article class="card"><a href="${url}" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="${type} ${index+1}" onerror="this.style.display='none'"><span class="num">${type} #${index+1}</span></div><div class="cardBody"><h3>Solid Pakistan — ${type} #${index+1}</h3><span class="watch">▶ Watch on YouTube →</span></div></a></article>`;
+  return `<article class="card">
+    <a href="video.html?id=${encodeURIComponent(id)}&type=${encodeURIComponent(type)}&number=${index+1}">
+      <div class="thumb">
+        <img loading="lazy" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="${type} ${index+1}" onerror="this.style.display='none'">
+        <span class="num">${type} #${index+1}</span>
+        <span class="playOverlay">▶</span>
+      </div>
+      <div class="cardBody">
+        <h3>Solid Pakistan — ${type} #${index+1}</h3>
+        <span class="watch">▶ Watch on Website →</span>
+      </div>
+    </a>
+  </article>`;
 }
 function render(list, target, type) { document.getElementById(target).innerHTML=list.map((u,i)=>makeCard(u,i,type)).join(''); }
 function filterCards(target, query) { const q=query.toLowerCase(); document.querySelectorAll('#'+target+' .card').forEach((c,i)=>c.style.display=(c.innerText.toLowerCase().includes(q)||String(i+1).includes(q))?'block':'none'); }
